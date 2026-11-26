@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="SignalOps - simulated production incident and monitoring command center.">
+  <title>Settings | SignalOps</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/pages.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <script>
+    /* Apply saved theme BEFORE page paints, so there is no white flash */
+    try { var s = JSON.parse(localStorage.getItem("signalops.settings") || "{}"); if (s.theme) document.documentElement.setAttribute("data-theme", s.theme); } catch (e) {}
+  </script>
+</head>
+<body data-page="settings">
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <div class="app" id="app">
+    <!-- ============ SIDEBAR ============ -->
+    <aside class="sidebar" id="sidebar" aria-label="Main navigation">
+      <div class="sidebar-brand">
+        <a href="index.html" class="brand-link" aria-label="SignalOps home">
+          <span class="brand-mark"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-activity"/></svg></span>
+          <span class="brand-text">Signal<b>Ops</b></span>
+        </a>
+      </div>
+      <nav class="sidebar-nav">
+        <div class="nav-group"><p class="nav-label">Overview</p>
+        <a class="nav-link" href="index.html" data-nav="dashboard" title="Dashboard"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-dashboard"/></svg><span class="nav-text">Dashboard</span></a>
+        </div>
+        <div class="nav-group"><p class="nav-label">Monitor</p>
+        <a class="nav-link" href="services.html" data-nav="services" title="Services"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-server"/></svg><span class="nav-text">Services</span></a>
+        <div class="nav-sub">
+        <a class="nav-sublink" href="services.html">All Services</a>
+        <a class="nav-sublink" href="dependency-map.html">Dependency Map</a>
+        </div>
+        <a class="nav-link" href="logs.html" data-nav="logs" title="Logs Explorer"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-terminal"/></svg><span class="nav-text">Logs Explorer</span></a>
+        <a class="nav-link" href="analytics.html" data-nav="analytics" title="Analytics"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-chart"/></svg><span class="nav-text">Analytics</span></a>
+        </div>
+        <div class="nav-group"><p class="nav-label">Respond</p>
+        <a class="nav-link" href="incidents.html" data-nav="incidents" title="Incidents"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-alert"/></svg><span class="nav-text">Incidents</span></a>
+        <div class="nav-sub">
+        <a class="nav-sublink" href="incidents.html#active">Active Incidents</a>
+        <a class="nav-sublink" href="incidents.html#history">Incident History</a>
+        </div>
+        <a class="nav-link" href="postmortems.html" data-nav="postmortems" title="Postmortem Reports"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-file"/></svg><span class="nav-text">Postmortem Reports</span></a>
+        <a class="nav-link" href="alerts.html" data-nav="alerts" title="Alerts"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-bell"/></svg><span class="nav-text">Alerts</span></a>
+        <div class="nav-sub">
+        <a class="nav-sublink" href="alerts.html#rules">Alert Rules</a>
+        <a class="nav-sublink" href="alerts.html#notifications">Notifications</a>
+        </div>
+        </div>
+        <div class="nav-group"><p class="nav-label">Configure</p>
+        <a class="nav-link" href="reports.html" data-nav="reports" title="Reports"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-download"/></svg><span class="nav-text">Reports</span></a>
+        <a class="nav-link active" href="settings.html" data-nav="settings" aria-current="page" title="Settings"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-settings"/></svg><span class="nav-text">Settings</span></a>
+        </div>
+      </nav>
+      <div class="sidebar-footer">
+        <div class="demo-chip" title="All data in this app is generated in your browser">
+          <span class="dot dot-live"></span><span class="nav-text">Simulated data</span>
+        </div>
+      </div>
+    </aside>
+    <div class="sidebar-backdrop" id="sidebar-backdrop" hidden></div>
+
+    <!-- ============ MAIN AREA ============ -->
+    <div class="main">
+      <header class="topbar">
+        <button class="icon-btn" id="sidebar-toggle" type="button" aria-label="Collapse or expand sidebar" aria-expanded="true"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-menu"/></svg></button>
+
+        <div class="search" role="search">
+          <svg class="icon search-icon" aria-hidden="true"><use href="assets/icons.svg#i-search"/></svg>
+          <input type="search" id="global-search" placeholder="Search services, incidents, logs...  ( / )" autocomplete="off" aria-label="Global search">
+          <div class="search-results" id="global-search-results" hidden></div>
+        </div>
+
+        <div class="topbar-right">
+          <span class="live-indicator" id="live-indicator" title="Simulated live monitoring is running"><span class="dot dot-live"></span><span class="live-text">Live</span></span>
+
+          <div class="dropdown-wrap">
+            <button class="icon-btn" id="notif-btn" type="button" aria-label="Notifications" aria-haspopup="true" aria-expanded="false">
+              <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-bell"/></svg><span class="badge-count" id="notif-badge" hidden>0</span>
+            </button>
+            <div class="dropdown notif-dropdown" id="notif-panel" hidden>
+              <div class="dropdown-head"><strong>Notifications</strong><button class="link-btn" id="notif-mark-all" type="button">Mark all read</button></div>
+              <ul class="notif-list" id="notif-panel-list"></ul>
+              <a class="dropdown-foot" href="alerts.html#notifications">View all notifications</a>
+            </div>
+          </div>
+
+          <button class="icon-btn" id="theme-toggle" type="button" aria-label="Toggle dark or light theme">
+            <span class="theme-icon-dark"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-moon"/></svg></span><span class="theme-icon-light"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-sun"/></svg></span>
+          </button>
+
+          <button class="profile-btn" id="profile-btn" type="button" aria-label="Open profile settings">
+            <span class="avatar" id="profile-avatar">SF</span>
+            <span class="profile-name" id="profile-name">Shazia</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Critical incident banner (JS shows this when a Critical incident is created) -->
+      <div class="critical-banner" id="critical-banner" role="alert" hidden>
+        <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-alert"/></svg>
+        <span id="critical-banner-text"></span>
+        <a class="btn btn-sm btn-danger" id="critical-banner-link" href="incidents.html">View incident</a>
+        <button class="icon-btn" id="critical-banner-close" type="button" aria-label="Dismiss alert"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-x"/></svg></button>
+      </div>
+
+      <main class="content" id="main-content" tabindex="-1">
+        <div class="page-header">
+          <div>
+            <h1 class="page-title">Settings</h1>
+            <p class="page-subtitle">Personalize SignalOps. Settings are saved in your browser.</p>
+          </div>
+          <div class="page-actions"></div>
+        </div>
+
+        <div class="settings-layout">
+          <nav class="settings-nav" id="settings-nav" aria-label="Settings sections">
+            <a href="#profile" class="active">Profile</a>
+            <a href="#appearance">Appearance</a>
+            <a href="#dashboard-prefs">Dashboard</a>
+            <a href="#notification-prefs">Notifications</a>
+            <a href="#datetime">Date &amp; time</a>
+            <a href="#service-config">Services</a>
+            <a href="#data">Data</a>
+          </nav>
+
+          <div class="settings-content">
+            <form id="settings-form" novalidate>
+              <section class="card settings-section" id="profile">
+                <h2>Profile</h2>
+                <div class="form-grid">
+                  <div class="form-row"><label for="set-name">Display name</label><input id="set-name" name="name" type="text" maxlength="40"></div>
+                  <div class="form-row"><label for="set-email">Email</label><input id="set-email" name="email" type="email"><small class="field-error" data-error-for="email"></small></div>
+                  <div class="form-row"><label for="set-role">Role</label>
+                    <select id="set-role" name="role"><option>Site Reliability Engineer</option><option>Backend Engineer</option><option>DevOps Engineer</option><option>Engineering Manager</option></select></div>
+                </div>
+              </section>
+
+              <section class="card settings-section" id="appearance">
+                <h2>Appearance</h2>
+                <div class="form-row"><span class="label-like">Theme</span>
+                  <div class="segmented" id="set-theme" role="group" aria-label="Theme">
+                    <button type="button" class="seg-btn" data-theme-choice="dark">Dark</button>
+                    <button type="button" class="seg-btn" data-theme-choice="light">Light</button>
+                  </div></div>
+                <label class="switch"><input type="checkbox" id="set-compact" name="compact"><span class="switch-track"></span><span class="switch-label">Compact spacing</span></label>
+                <label class="switch"><input type="checkbox" id="set-reduce-motion" name="reduceMotion"><span class="switch-track"></span><span class="switch-label">Reduce animations</span></label>
+              </section>
+
+              <section class="card settings-section" id="dashboard-prefs">
+                <h2>Dashboard preferences</h2>
+                <div class="form-grid">
+                  <div class="form-row"><label for="set-default-range">Default time range</label>
+                    <select id="set-default-range" name="defaultRange"><option value="1h">1 hour</option><option value="6h">6 hours</option><option value="24h">24 hours</option><option value="7d">7 days</option></select></div>
+                  <div class="form-row"><label for="set-refresh">Auto-refresh every</label>
+                    <select id="set-refresh" name="refreshSeconds"><option value="2">2 seconds</option><option value="5">5 seconds</option><option value="10">10 seconds</option><option value="0">Paused</option></select></div>
+                </div>
+              </section>
+
+              <section class="card settings-section" id="notification-prefs">
+                <h2>Notification preferences</h2>
+                <label class="switch"><input type="checkbox" id="set-toasts" name="toasts"><span class="switch-track"></span><span class="switch-label">Show toast pop-ups</span></label>
+                <label class="switch"><input type="checkbox" id="set-sound" name="sound"><span class="switch-track"></span><span class="switch-label">Play sound on critical alerts</span></label>
+                <label class="switch"><input type="checkbox" id="set-browser-notif" name="browserNotif"><span class="switch-track"></span><span class="switch-label">Browser notifications</span></label>
+                <div class="form-row"><label for="set-min-severity">Minimum severity to notify</label>
+                  <select id="set-min-severity" name="minSeverity"><option value="info">Info and above</option><option value="warning">Warning and above</option><option value="high">High and above</option><option value="critical">Critical only</option></select></div>
+              </section>
+
+              <section class="card settings-section" id="datetime">
+                <h2>Date &amp; time</h2>
+                <div class="form-grid">
+                  <div class="form-row"><label for="set-timeformat">Time format</label>
+                    <select id="set-timeformat" name="timeFormat"><option value="12">12-hour (3:45 PM)</option><option value="24">24-hour (15:45)</option></select></div>
+                  <div class="form-row"><label for="set-dateformat">Date format</label>
+                    <select id="set-dateformat" name="dateFormat"><option value="dmy">17 Nov 2026</option><option value="mdy">Nov 17, 2026</option><option value="iso">2026-11-17</option></select></div>
+                  <div class="form-row"><label for="set-timezone">Time zone</label>
+                    <select id="set-timezone" name="timezone"><option value="local">Browser local time</option><option value="UTC">UTC</option></select></div>
+                </div>
+                <p class="muted">Preview: <b id="datetime-preview"></b></p>
+              </section>
+
+              <div class="settings-savebar"><button class="btn btn-primary" type="submit">Save settings</button><span class="muted" id="settings-saved" hidden>Saved</span></div>
+            </form>
+
+            <section class="card settings-section" id="service-config">
+              <h2>Service configuration</h2>
+              <p class="muted">Turn services on or off in the simulation and set their warning limits.</p>
+              <div class="table-wrap"><table class="table" id="service-config-table">
+                <thead><tr><th>Service</th><th>Monitoring</th><th>Warn at (ms)</th><th>Error limit (%)</th></tr></thead>
+                <tbody id="service-config-tbody"></tbody></table></div>
+            </section>
+
+            <section class="card settings-section" id="data">
+              <h2>Data</h2>
+              <p class="muted">Everything is stored only in this browser (LocalStorage and IndexedDB).</p>
+              <div class="drawer-actions">
+                <button class="btn btn-ghost" id="export-all" type="button"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-download"/></svg> Export all data (JSON)</button>
+                <button class="btn btn-danger" id="reset-demo" type="button"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-refresh"/></svg> Reset demo data</button>
+              </div>
+              <p class="muted" id="storage-info"></p>
+            </section>
+          </div>
+        </div>
+
+      </main>
+
+      <footer class="app-footer">SignalOps v1.0 &middot; Frontend prototype &middot; All monitoring data is simulated and does not come from real servers.</footer>
+    </div>
+  </div>
+
+  <!-- ============ SHARED OVERLAYS ============ -->
+  <div class="toast-container" id="toast-container" aria-live="polite" aria-atomic="false"></div>
+
+  <div class="modal-overlay" id="confirm-modal" hidden>
+    <div class="modal modal-sm" role="alertdialog" aria-modal="true" aria-labelledby="confirm-title" aria-describedby="confirm-message">
+      <div class="modal-head"><h2 id="confirm-title">Are you sure?</h2></div>
+      <div class="modal-body"><p id="confirm-message"></p></div>
+      <div class="modal-foot">
+        <button class="btn btn-ghost" id="confirm-cancel" type="button">Cancel</button>
+        <button class="btn btn-danger" id="confirm-ok" type="button">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="js/pages/settings.js"></script>
+</body>
+</html>

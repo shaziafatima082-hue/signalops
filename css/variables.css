@@ -1,0 +1,121 @@
+/* =====================================================
+   variables.css  -  Design tokens (colors, sizes, fonts)
+   Change a value here and the whole app updates.
+   ===================================================== */
+
+:root {
+  /* Fonts */
+  --font-sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", "Cascadia Code", Consolas, monospace;
+
+  /* Font sizes */
+  --fs-xs: 0.75rem;
+  --fs-sm: 0.8125rem;
+  --fs-md: 0.9375rem;
+  --fs-lg: 1.125rem;
+  --fs-xl: 1.5rem;
+
+  /* Spacing scale (changes in compact mode) */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+
+  /* Shape */
+  --radius-sm: 6px;
+  --radius: 10px;
+  --radius-lg: 14px;
+
+  /* Layout sizes */
+  --sidebar-width: 256px;
+  --sidebar-width-collapsed: 72px;
+  --topbar-height: 60px;
+  --drawer-width: 460px;
+
+  /* Motion */
+  --ease: cubic-bezier(0.4, 0, 0.2, 1);
+  --t-fast: 150ms;
+  --t: 250ms;
+
+  /* Layers (z-index) */
+  --z-sidebar: 40;
+  --z-topbar: 30;
+  --z-dropdown: 60;
+  --z-drawer: 70;
+  --z-modal: 80;
+  --z-toast: 90;
+
+  /* Status colors (same in both themes) */
+  --healthy: #22c55e;
+  --degraded: #f59e0b;
+  --down: #ef4444;
+  --maintenance: #8b5cf6;
+
+  /* Severity colors */
+  --sev-critical: #ef4444;
+  --sev-high: #f97316;
+  --sev-medium: #f59e0b;
+  --sev-low: #38bdf8;
+  --sev-info: #38bdf8;
+  --sev-warning: #f59e0b;
+}
+
+/* ---------- DARK THEME (default) ---------- */
+:root,
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0b1120;
+  --surface: #111a2e;
+  --surface-2: #17223a;
+  --surface-hover: #1c2a47;
+  --border: #243252;
+  --text: #e6ebf5;
+  --text-muted: #8b98b5;
+  --primary: #38bdf8;
+  --primary-hover: #7dd3fc;
+  --primary-contrast: #06243a;
+  --primary-soft: rgba(56, 189, 248, 0.14);
+  --shadow: 0 8px 30px rgba(0, 0, 0, 0.45);
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.3);
+  --overlay: rgba(3, 7, 18, 0.65);
+  --skeleton-a: #17223a;
+  --skeleton-b: #22314f;
+  --grid-line: rgba(255, 255, 255, 0.06);
+}
+
+/* ---------- LIGHT THEME ---------- */
+:root[data-theme="light"] {
+  color-scheme: light;
+  --bg: #f3f6fb;
+  --surface: #ffffff;
+  --surface-2: #f1f5fb;
+  --surface-hover: #e8eef8;
+  --border: #dde4f0;
+  --text: #0f172a;
+  --text-muted: #5b6b88;
+  --primary: #0284c7;
+  --primary-hover: #0369a1;
+  --primary-contrast: #ffffff;
+  --primary-soft: rgba(2, 132, 199, 0.1);
+  --shadow: 0 8px 30px rgba(15, 23, 42, 0.12);
+  --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.08);
+  --overlay: rgba(15, 23, 42, 0.45);
+  --skeleton-a: #e8eef8;
+  --skeleton-b: #f6f9fe;
+  --grid-line: rgba(15, 23, 42, 0.07);
+}
+
+/* ---------- USER PREFERENCES (set by JS on <html>) ---------- */
+:root[data-compact="true"] {
+  --space-3: 8px;
+  --space-4: 12px;
+  --space-5: 16px;
+  --space-6: 20px;
+}
+
+:root[data-reduce-motion="true"] {
+  --t-fast: 0ms;
+  --t: 0ms;
+}

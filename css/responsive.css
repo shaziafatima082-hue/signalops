@@ -1,0 +1,83 @@
+/* =====================================================
+   responsive.css  -  Tablet & mobile layouts
+   (loaded last, so it can override other files)
+   ===================================================== */
+
+/* ---------- Large tablets / small laptops ---------- */
+@media (max-width: 1200px) {
+  .metric-grid { grid-template-columns: repeat(2, 1fr); }
+  .map-layout { grid-template-columns: 1fr; }
+  .split-layout { grid-template-columns: 260px 1fr; }
+}
+
+/* ---------- Tablets & phones: sidebar becomes a slide-in menu ---------- */
+@media (max-width: 900px) {
+  .sidebar { transform: translateX(-105%); width: var(--sidebar-width) !important; box-shadow: var(--shadow); }
+  .app.is-mobile-open .sidebar { transform: translateX(0); }
+  .main, .app.is-collapsed .main { margin-left: 0; }
+
+  /* On mobile, collapsed styles must never apply */
+  .app.is-collapsed .nav-text, .app.is-collapsed .brand-text,
+  .app.is-collapsed .nav-label, .app.is-collapsed .nav-sub { display: revert; }
+  .app.is-collapsed .nav-link { justify-content: flex-start; padding: 10px var(--space-3); }
+
+  .widget-grid { grid-template-columns: 1fr; }
+  .split-layout { grid-template-columns: 1fr; }
+  .split-list { position: static; }
+  .settings-layout { grid-template-columns: 1fr; }
+  .settings-nav { position: static; flex-direction: row; overflow-x: auto; padding-bottom: var(--space-2); }
+  .settings-nav a { white-space: nowrap; }
+  .profile-name, .live-text { display: none; }
+}
+
+/* ---------- Phones ---------- */
+@media (max-width: 600px) {
+  .content { padding: var(--space-4); }
+  .topbar { padding: 0 var(--space-3); gap: var(--space-2); }
+  .live-indicator { padding: 8px; }
+  h1 { font-size: 1.25rem; }
+
+  .metric-grid { grid-template-columns: 1fr; }
+  .form-grid { grid-template-columns: 1fr; }
+  .toolbar { flex-wrap: wrap; align-items: stretch; }
+  .toolbar .field, .toolbar .segmented { width: 100%; }
+  .toolbar .seg-btn { flex: 1; }
+  .page-actions { width: 100%; }
+  .chart-box { height: 230px; }
+  .modal-body { padding: var(--space-4); }
+  .drawer { width: 100vw; }
+  .drawer-body { padding: var(--space-4); }
+  .toast-container { left: var(--space-3); right: var(--space-3); width: auto; }
+  .report-view { padding: var(--space-4); }
+
+  /* Log rows stack into 2 lines */
+  .log-row-main { grid-template-columns: 70px 1fr 30px; gap: 4px var(--space-2); }
+  .log-time { grid-column: 1 / -1; }
+  .log-service { grid-column: 2 / 3; }
+  .log-message { grid-column: 1 / -1; white-space: normal; }
+
+  /* Service list view becomes normal cards again */
+  .service-grid.list-view .service-card { display: block; }
+  .service-grid.list-view .service-card-head { min-width: 0; margin-bottom: var(--space-3); }
+  .rule-list { grid-template-columns: 1fr; }
+  .rule-builder { flex-wrap: wrap; }
+}
+
+/* ---------- Respect the OS "reduce motion" setting ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+}
+
+/* ---------- PRINT (used for "Export PDF" in Postmortems/Reports) ---------- */
+@media print {
+  :root, :root[data-theme="dark"] { --bg: #fff; --surface: #fff; --surface-2: #f4f6fa; --border: #d0d7e3; --text: #0f172a; --text-muted: #475569; --primary: #0369a1; }
+  body { background: #fff; color: #0f172a; }
+  .sidebar, .topbar, .app-footer, .no-print, .critical-banner, .toast-container,
+  .page-actions, .split-list, .report-placeholder, .drawer, .modal-overlay, .skip-link,
+  .export-grid, .report-builder, .page-header { display: none !important; }
+  .main { margin-left: 0 !important; }
+  .content { padding: 0; max-width: none; }
+  .split-layout { display: block; }
+  .card { border: 0; box-shadow: none; padding: 0; }
+  .report-section { break-inside: avoid; }
+}

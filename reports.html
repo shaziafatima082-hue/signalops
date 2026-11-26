@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="SignalOps - simulated production incident and monitoring command center.">
+  <title>Reports | SignalOps</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/pages.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <script>
+    /* Apply saved theme BEFORE page paints, so there is no white flash */
+    try { var s = JSON.parse(localStorage.getItem("signalops.settings") || "{}"); if (s.theme) document.documentElement.setAttribute("data-theme", s.theme); } catch (e) {}
+  </script>
+</head>
+<body data-page="reports">
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <div class="app" id="app">
+    <!-- ============ SIDEBAR ============ -->
+    <aside class="sidebar" id="sidebar" aria-label="Main navigation">
+      <div class="sidebar-brand">
+        <a href="index.html" class="brand-link" aria-label="SignalOps home">
+          <span class="brand-mark"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-activity"/></svg></span>
+          <span class="brand-text">Signal<b>Ops</b></span>
+        </a>
+      </div>
+      <nav class="sidebar-nav">
+        <div class="nav-group"><p class="nav-label">Overview</p>
+        <a class="nav-link" href="index.html" data-nav="dashboard" title="Dashboard"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-dashboard"/></svg><span class="nav-text">Dashboard</span></a>
+        </div>
+        <div class="nav-group"><p class="nav-label">Monitor</p>
+        <a class="nav-link" href="services.html" data-nav="services" title="Services"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-server"/></svg><span class="nav-text">Services</span></a>
+        <div class="nav-sub">
+        <a class="nav-sublink" href="services.html">All Services</a>
+        <a class="nav-sublink" href="dependency-map.html">Dependency Map</a>
+        </div>
+        <a class="nav-link" href="logs.html" data-nav="logs" title="Logs Explorer"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-terminal"/></svg><span class="nav-text">Logs Explorer</span></a>
+        <a class="nav-link" href="analytics.html" data-nav="analytics" title="Analytics"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-chart"/></svg><span class="nav-text">Analytics</span></a>
+        </div>
+        <div class="nav-group"><p class="nav-label">Respond</p>
+        <a class="nav-link" href="incidents.html" data-nav="incidents" title="Incidents"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-alert"/></svg><span class="nav-text">Incidents</span></a>
+        <div class="nav-sub">
+        <a class="nav-sublink" href="incidents.html#active">Active Incidents</a>
+        <a class="nav-sublink" href="incidents.html#history">Incident History</a>
+        </div>
+        <a class="nav-link" href="postmortems.html" data-nav="postmortems" title="Postmortem Reports"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-file"/></svg><span class="nav-text">Postmortem Reports</span></a>
+        <a class="nav-link" href="alerts.html" data-nav="alerts" title="Alerts"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-bell"/></svg><span class="nav-text">Alerts</span></a>
+        <div class="nav-sub">
+        <a class="nav-sublink" href="alerts.html#rules">Alert Rules</a>
+        <a class="nav-sublink" href="alerts.html#notifications">Notifications</a>
+        </div>
+        </div>
+        <div class="nav-group"><p class="nav-label">Configure</p>
+        <a class="nav-link active" href="reports.html" data-nav="reports" aria-current="page" title="Reports"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-download"/></svg><span class="nav-text">Reports</span></a>
+        <a class="nav-link" href="settings.html" data-nav="settings" title="Settings"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-settings"/></svg><span class="nav-text">Settings</span></a>
+        </div>
+      </nav>
+      <div class="sidebar-footer">
+        <div class="demo-chip" title="All data in this app is generated in your browser">
+          <span class="dot dot-live"></span><span class="nav-text">Simulated data</span>
+        </div>
+      </div>
+    </aside>
+    <div class="sidebar-backdrop" id="sidebar-backdrop" hidden></div>
+
+    <!-- ============ MAIN AREA ============ -->
+    <div class="main">
+      <header class="topbar">
+        <button class="icon-btn" id="sidebar-toggle" type="button" aria-label="Collapse or expand sidebar" aria-expanded="true"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-menu"/></svg></button>
+
+        <div class="search" role="search">
+          <svg class="icon search-icon" aria-hidden="true"><use href="assets/icons.svg#i-search"/></svg>
+          <input type="search" id="global-search" placeholder="Search services, incidents, logs...  ( / )" autocomplete="off" aria-label="Global search">
+          <div class="search-results" id="global-search-results" hidden></div>
+        </div>
+
+        <div class="topbar-right">
+          <span class="live-indicator" id="live-indicator" title="Simulated live monitoring is running"><span class="dot dot-live"></span><span class="live-text">Live</span></span>
+
+          <div class="dropdown-wrap">
+            <button class="icon-btn" id="notif-btn" type="button" aria-label="Notifications" aria-haspopup="true" aria-expanded="false">
+              <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-bell"/></svg><span class="badge-count" id="notif-badge" hidden>0</span>
+            </button>
+            <div class="dropdown notif-dropdown" id="notif-panel" hidden>
+              <div class="dropdown-head"><strong>Notifications</strong><button class="link-btn" id="notif-mark-all" type="button">Mark all read</button></div>
+              <ul class="notif-list" id="notif-panel-list"></ul>
+              <a class="dropdown-foot" href="alerts.html#notifications">View all notifications</a>
+            </div>
+          </div>
+
+          <button class="icon-btn" id="theme-toggle" type="button" aria-label="Toggle dark or light theme">
+            <span class="theme-icon-dark"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-moon"/></svg></span><span class="theme-icon-light"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-sun"/></svg></span>
+          </button>
+
+          <button class="profile-btn" id="profile-btn" type="button" aria-label="Open profile settings">
+            <span class="avatar" id="profile-avatar">SF</span>
+            <span class="profile-name" id="profile-name">Shazia</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Critical incident banner (JS shows this when a Critical incident is created) -->
+      <div class="critical-banner" id="critical-banner" role="alert" hidden>
+        <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-alert"/></svg>
+        <span id="critical-banner-text"></span>
+        <a class="btn btn-sm btn-danger" id="critical-banner-link" href="incidents.html">View incident</a>
+        <button class="icon-btn" id="critical-banner-close" type="button" aria-label="Dismiss alert"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-x"/></svg></button>
+      </div>
+
+      <main class="content" id="main-content" tabindex="-1">
+        <div class="page-header">
+          <div>
+            <h1 class="page-title">Reports</h1>
+            <p class="page-subtitle">Export your data or build a summary report.</p>
+          </div>
+          <div class="page-actions"></div>
+        </div>
+
+        <section class="export-grid" aria-label="Quick exports">
+          <article class="card export-card"><svg class="icon icon-lg" aria-hidden="true"><use href="assets/icons.svg#i-alert"/></svg><h3>Incidents (CSV)</h3><p class="muted">All incidents with severity, status, engineer and timestamps.</p><button class="btn btn-ghost" data-export="incidents-csv" type="button"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-download"/></svg> Download</button></article>
+          <article class="card export-card"><svg class="icon icon-lg" aria-hidden="true"><use href="assets/icons.svg#i-server"/></svg><h3>Services (CSV)</h3><p class="muted">Current health metrics for every service.</p><button class="btn btn-ghost" data-export="services-csv" type="button"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-download"/></svg> Download</button></article>
+          <article class="card export-card"><svg class="icon icon-lg" aria-hidden="true"><use href="assets/icons.svg#i-terminal"/></svg><h3>Logs (CSV)</h3><p class="muted">Up to the latest 1,000 log entries.</p><button class="btn btn-ghost" data-export="logs-csv" type="button"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-download"/></svg> Download</button></article>
+          <article class="card export-card"><svg class="icon icon-lg" aria-hidden="true"><use href="assets/icons.svg#i-file"/></svg><h3>Postmortems (CSV)</h3><p class="muted">Summary of all postmortem reports.</p><button class="btn btn-ghost" data-export="postmortems-csv" type="button"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-download"/></svg> Download</button></article>
+        </section>
+
+        <section class="card report-builder">
+          <div class="card-head"><h2>Build a summary report</h2></div>
+          <form id="report-form" class="form-grid">
+            <div class="form-row"><label for="rep-from">From</label><input type="date" id="rep-from"></div>
+            <div class="form-row"><label for="rep-to">To</label><input type="date" id="rep-to"></div>
+            <div class="form-row form-span">
+              <span class="label-like">Include sections</span>
+              <div class="check-list check-inline">
+                <label class="check"><input type="checkbox" name="sections" value="overview" checked> Overview</label>
+                <label class="check"><input type="checkbox" name="sections" value="services" checked> Services</label>
+                <label class="check"><input type="checkbox" name="sections" value="incidents" checked> Incidents</label>
+                <label class="check"><input type="checkbox" name="sections" value="alerts"> Alerts</label>
+              </div>
+            </div>
+            <div class="form-row form-span"><button class="btn btn-primary" type="submit">Generate preview</button></div>
+          </form>
+        </section>
+
+        <section class="card report-view" id="report-preview" hidden>
+          <div class="report-actions no-print">
+            <button class="btn btn-ghost" id="rep-csv" type="button"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-download"/></svg> Export CSV</button>
+            <button class="btn btn-primary" id="rep-pdf" type="button"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-download"/></svg> Export PDF</button>
+          </div>
+          <div id="report-preview-body"></div>
+        </section>
+
+      </main>
+
+      <footer class="app-footer">SignalOps v1.0 &middot; Frontend prototype &middot; All monitoring data is simulated and does not come from real servers.</footer>
+    </div>
+  </div>
+
+  <!-- ============ SHARED OVERLAYS ============ -->
+  <div class="toast-container" id="toast-container" aria-live="polite" aria-atomic="false"></div>
+
+  <div class="modal-overlay" id="confirm-modal" hidden>
+    <div class="modal modal-sm" role="alertdialog" aria-modal="true" aria-labelledby="confirm-title" aria-describedby="confirm-message">
+      <div class="modal-head"><h2 id="confirm-title">Are you sure?</h2></div>
+      <div class="modal-body"><p id="confirm-message"></p></div>
+      <div class="modal-foot">
+        <button class="btn btn-ghost" id="confirm-cancel" type="button">Cancel</button>
+        <button class="btn btn-danger" id="confirm-ok" type="button">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="js/pages/reports.js"></script>
+</body>
+</html>
