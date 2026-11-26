@@ -15,7 +15,7 @@ SignalOps is a browser-based dashboard that imitates how engineering teams monit
 
 | Dashboard | Services |
 |---|---|
-| ![Dashboard](Screenshots/01-dashboard.png) | ![Services](screenshots/02-services.png) |
+| ![Dashboard](Screenshots/01-dashboard.PNG) | ![Services](screenshots/02-services.png) |
 
 | Dependency map | Incident details |
 |---|---|
