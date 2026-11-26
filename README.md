@@ -15,23 +15,23 @@ SignalOps is a browser-based dashboard that imitates how engineering teams monit
 
 | Dashboard | Services |
 |---|---|
-| ![Dashboard](Screenshots/01-dashboard.PNG) | ![Services](screenshots/02-services.png) |
+| ![Dashboard](Screenshots/01-dashboard.PNG) | ![Services](screenshots/02-services.PNG) |
 
 | Dependency map | Incident details |
 |---|---|
-| ![Dependency map](screenshots/03-dependency-map.png) | ![Incident details](screenshots/04-incident-details.png) |
+| ![Dependency map](screenshots/03-dependency-map.PNG) | ![Incident details](screenshots/04-incident-details.PNG) |
 
 | Logs explorer | Postmortem report |
 |---|---|
-| ![Logs explorer](screenshots/05-logs.png) | ![Postmortem](screenshots/06-postmortem.png) |
+| ![Logs explorer](screenshots/05-logs.PNG) | ![Postmortem](screenshots/06-postmortem.PNG) |
 
 | Analytics | Alert rules |
 |---|---|
-| ![Analytics](screenshots/07-analytics.png) | ![Alert rules](screenshots/08-alert-rules.png) |
+| ![Analytics](screenshots/07-analytics.PNG) | ![Alert rules](screenshots/08-alert-rules.PNG) |
 
 | Light theme | Mobile layout |
 |---|---|
-| ![Light theme](screenshots/09-light-theme.png) | ![Mobile](screenshots/10-mobile.png) |
+| ![Light theme](screenshots/09-light-theme.PNG) | ![Mobile](screenshots/10-mobile.PNG) |
 
 ---
 
